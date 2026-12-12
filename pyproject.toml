@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-rh-framepack-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI_RH_FramePack with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-rh-framepack-offline"
+Upstream = "https://github.com/HM-RunningHub/ComfyUI_RH_FramePack"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI_RH_FramePack (Offline)"
+Icon = ""
