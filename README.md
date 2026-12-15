@@ -1,41 +1,62 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="RH FramePack · 用参考图和文字生成指定时长的视频"></h1>
+# RH FramePack
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 FramePack 或 FramePack F1 将参考图片和文字描述生成视频帧。可指定片段时长，并将输出的帧率一并传给视频合成节点。
+## 简介
 
-## 使用示例
+用 FramePack 或 FramePack F1 将参考图片和文字描述生成视频帧。
 
-![输入参考图与描述 → 指定视频时长 → 设置采样步数并生成 → 按输出帧率合成视频](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可选择 FramePack 或 FramePack F1
+- 支持指定片段时长、采样步数和可选尾帧
+- 分别输出视频帧和播放帧率
+
+<a name="catalog"></a>
+
+[查看全部 2 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>将参考图生成视频片段</summary>
+
+相关节点　[RunningHub FramePack](#node-1)
+
+![将参考图生成视频片段](docs-cn/art/workflow.svg)
+
+![RunningHub FramePack 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [RunningHub FramePack](#node-1)。
+
+将参考图和文字描述接入视频生成节点，设定片段时长与采样步数。合成视频时一并接入节点返回的帧率，让播放速度与生成设置一致。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.5**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-rh-framepack-offline@1.0.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **RunningHub FramePack**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `RunningHub FramePack`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [RunningHub FramePack](#node-1) | `RunningHub_FramePack` | 7 / 1 | `IMAGE` · `FLOAT` |
-| [RunningHub FramePack F1](#node-2) | `RunningHub_FramePack_F1` | 9 / 1 | `IMAGE` · `FLOAT` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### RunningHub FramePack
+<details>
+<summary>RunningHub FramePack</summary>
 
 工作流标识 `RunningHub_FramePack`　·　菜单 `Runninghub/FramePack`
 
@@ -56,9 +77,12 @@ comfy node install comfyui-rh-framepack-offline@1.0.5 --mode local --no-deps --e
 
 可作为工作流执行终点。
 
+</details>
+
 <a name="node-2"></a>
 
-### RunningHub FramePack F1
+<details>
+<summary>RunningHub FramePack F1</summary>
 
 工作流标识 `RunningHub_FramePack_F1`　·　菜单 `Runninghub/FramePack`
 
@@ -81,13 +105,13 @@ comfy node install comfyui-rh-framepack-offline@1.0.5 --mode local --no-deps --e
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
